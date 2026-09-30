@@ -14,6 +14,7 @@ date_default_timezone_set('America/Guayaquil');
 <header>
     <h1>Plataforma de Comunicaciones Empresariales</h1>
     <p>Centro de Operaciones</p>
+    <p>Infraestructura y Servicios de Telecomunicaciones</p>
 </header>
 <main class="contenedor">
     <section class="tarjeta"><h2>Servidor</h2><p>Rocky Linux 8.10</p><span class="activo">Activo</span></section>
