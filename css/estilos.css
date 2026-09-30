@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #172033; }
+header { background: #1f2937; color: white; text-align: center; padding: 25px; }
+.contenedor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 30px; max-width: 1180px; margin: auto; }
+.tarjeta { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.tarjeta h2 { margin-top: 0; }
+.activo { color: #087f5b; font-weight: bold; }
+.pendiente { color: #a15c00; font-style: italic; }
+footer { text-align: center; padding: 20px; }
+@media (max-width: 800px) { .contenedor { grid-template-columns: 1fr; } }
