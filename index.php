@@ -66,8 +66,9 @@ $responseTime = round((microtime(true) - ($_SERVER['REQUEST_TIME_FLOAT'] ?? micr
         <nav aria-label="Navegación del portal">
             <a class="active" href="#resumen"><span>01</span>Resumen</a>
             <a href="#servicios"><span>02</span>Servicios</a>
-            <a href="#infraestructura"><span>03</span>Infraestructura</a>
-            <a href="#actividad"><span>04</span>Actividad</a>
+            <a href="#telefonia"><span>03</span>Telefonía IP</a>
+            <a href="#infraestructura"><span>04</span>Infraestructura</a>
+            <a href="#actividad"><span>05</span>Actividad</a>
         </nav>
         <div class="sidebar-footer"><span class="live-dot"></span><div><strong>Sistema disponible</strong><small>Actualización automática</small></div></div>
     </aside>
@@ -108,6 +109,46 @@ $responseTime = round((microtime(true) - ($_SERVER['REQUEST_TIME_FLOAT'] ?? micr
                     <article class="service-card"><span class="service-icon">GIT</span><div><h3>Control de versiones</h3><p>Rama <?= e($git['branch']) ?> · <?= e($git['commit']) ?></p></div><b class="badge online">Activo</b></article>
                     <article class="service-card"><span class="service-icon">IoT</span><div><h3>Telemetría IoT</h3><p>Sensores y adquisición de datos</p></div><b class="badge lab">Laboratorio</b></article>
                     <article class="service-card"><span class="service-icon">SIP</span><div><h3>Telefonía IP</h3><p>Asterisk y extensiones SIP</p></div><b class="badge planned">En integración</b></article>
+                </div>
+            </section>
+
+            <section id="telefonia" class="panel telephony-panel">
+                <div class="section-title">
+                    <div><p class="eyebrow">Comunicaciones unificadas</p><h2>Monitoreo de Telefonía IP</h2></div>
+                    <b class="badge lab">Escenario de laboratorio</b>
+                </div>
+                <p class="lab-notice"><strong>Datos demostrativos:</strong> estos valores representan la configuración planificada. Cuando Asterisk sea instalado, la API podrá sustituirlos por información real.</p>
+                <div class="phone-kpis">
+                    <article><span>PBX</span><strong>Asterisk 20</strong><small>Motor planificado</small></article>
+                    <article><span>Señalización</span><strong>PJSIP</strong><small>SIP 2.0</small></article>
+                    <article><span>Puerto SIP</span><strong>5060 UDP</strong><small>5061 TLS preparado</small></article>
+                    <article><span>Rango RTP</span><strong>10000-20000</strong><small>Transporte de audio UDP</small></article>
+                </div>
+                <div class="telephony-grid">
+                    <article class="chart-card">
+                        <div class="chart-title"><div><strong>Llamadas por hora</strong><span>Tráfico de prueba</span></div><span class="chart-total">42 llamadas</span></div>
+                        <canvas id="calls-chart" width="680" height="250" aria-label="Gráfica demostrativa de llamadas por hora"></canvas>
+                        <div class="chart-legend"><span><i></i>Entrantes</span><span><i></i>Salientes</span></div>
+                    </article>
+                    <article class="phone-status-card">
+                        <div class="chart-title"><div><strong>Estado de extensiones</strong><span>Plan de numeración 100-199</span></div><b>8 total</b></div>
+                        <div class="extension-summary"><div><strong>6</strong><span>Registradas</span></div><div><strong>2</strong><span>En llamada</span></div><div><strong>2</strong><span>Sin registro</span></div></div>
+                        <table>
+                            <thead><tr><th>Extensión</th><th>Área</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                <tr><td>101</td><td>Gerencia</td><td><span class="table-status online">Disponible</span></td></tr>
+                                <tr><td>110</td><td>Ventas</td><td><span class="table-status busy">En llamada</span></td></tr>
+                                <tr><td>120</td><td>Soporte</td><td><span class="table-status online">Disponible</span></td></tr>
+                                <tr><td>130</td><td>TI</td><td><span class="table-status offline">Sin registro</span></td></tr>
+                            </tbody>
+                        </table>
+                    </article>
+                </div>
+                <div class="voice-quality">
+                    <div><span>Latencia</span><strong>28 ms</strong><small>Objetivo menor a 150 ms</small></div>
+                    <div><span>Jitter</span><strong>7 ms</strong><small>Objetivo menor a 30 ms</small></div>
+                    <div><span>Pérdida</span><strong>0.3%</strong><small>Objetivo menor a 1%</small></div>
+                    <div class="codecs"><span>Códecs permitidos</span><p><b>G.711 u-law</b><b>G.711 A-law</b><b>Opus</b></p></div>
                 </div>
             </section>
 
