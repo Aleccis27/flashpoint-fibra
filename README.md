@@ -1,21 +1,43 @@
 # Portal Empresarial NOVATECH
 
-Centro de operaciones desarrollado por Alexis Campos y Andrés Cisneros para la Plataforma de Comunicaciones Empresariales.
+Centro de operaciones desarrollado por **Alexis Campos** y **Andrés Cisneros** para la Plataforma de Comunicaciones Empresariales.
 
-## Entorno
+## Funciones
 
-- Rocky Linux 8.10
-- Apache y PHP
-- WordPress como sitio corporativo principal
-- Git para el control de versiones
+- Métricas reales de carga, memoria y almacenamiento del servidor Rocky Linux.
+- Estado de Apache, WordPress, MariaDB, Git, IoT y Telefonía IP.
+- Identificación de rama y commit del repositorio sin ejecutar comandos desde PHP.
+- Actualización automática mediante una API JSON local.
+- Diagrama de infraestructura y registro de actividad.
+- Diseño responsivo sin librerías externas.
 
-## Componentes iniciales
+## Estructura
 
-- Estado del servidor
-- Red empresarial
-- Base de datos
-- Dashboard
-- IoT
-- Telefonía IP
+```text
+portal/
+├── api/status.php
+├── css/estilos.css
+├── js/app.js
+├── index.php
+└── README.md
+```
 
-El proyecto se publica en `/var/www/html/portal/` y se abre desde el botón Portal Empresarial de WordPress.
+## Instalación
+
+El proyecto debe quedar en `/var/www/html/portal/`.
+
+```bash
+sudo chown -R $USER:apache /var/www/html/portal
+sudo find /var/www/html/portal -type d -exec chmod 755 {} \;
+sudo find /var/www/html/portal -type f -exec chmod 644 {} \;
+```
+
+Abra `http://IP_DEL_SERVIDOR/portal/` y vincule el botón Portal Empresarial de WordPress con `/portal/`.
+
+## Verificación Git
+
+```bash
+git status
+git branch
+git log --oneline --all --graph
+```

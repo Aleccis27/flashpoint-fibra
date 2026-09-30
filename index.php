@@ -1,32 +1,138 @@
 <?php
 declare(strict_types=1);
+
 date_default_timezone_set('America/Guayaquil');
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+
+function novatech_memory_metrics(): array {
+    $values = array('total' => 0, 'available' => 0, 'percent' => 0);
+    if (!is_readable('/proc/meminfo')) return $values;
+    foreach (file('/proc/meminfo', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: array() as $line) {
+        if (preg_match('/^(MemTotal|MemAvailable):\s+(\d+)/', $line, $matches)) {
+            $values[$matches[1] === 'MemTotal' ? 'total' : 'available'] = (int) $matches[2] * 1024;
+        }
+    }
+    if ($values['total'] > 0) $values['percent'] = (int) round((1 - ($values['available'] / $values['total'])) * 100);
+    return $values;
+}
+
+function novatech_git_meta(string $directory): array {
+    $result = array('branch' => 'main', 'commit' => 'sin commit');
+    $head = $directory . '/.git/HEAD';
+    if (!is_readable($head)) return $result;
+    $content = trim((string) file_get_contents($head));
+    if (strpos($content, 'ref: ') === 0) {
+        $reference = substr($content, 5);
+        $result['branch'] = basename($reference);
+        $referenceFile = $directory . '/.git/' . $reference;
+        if (is_readable($referenceFile)) $result['commit'] = substr(trim((string) file_get_contents($referenceFile)), 0, 7);
+    } elseif ($content !== '') {
+        $result['commit'] = substr($content, 0, 7);
+    }
+    return $result;
+}
+
+function e(string $value): string { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
+
+$memory = novatech_memory_metrics();
+$diskTotal = (float) (@disk_total_space(__DIR__) ?: 0);
+$diskFree = (float) (@disk_free_space(__DIR__) ?: 0);
+$diskPercent = $diskTotal > 0 ? (int) round((1 - ($diskFree / $diskTotal)) * 100) : 0;
+$loadValues = function_exists('sys_getloadavg') ? sys_getloadavg() : array(0);
+$load = round((float) ($loadValues[0] ?? 0), 2);
+$hostname = gethostname() ?: 'rocky-linux';
+$serverIp = $_SERVER['SERVER_ADDR'] ?? gethostbyname($hostname);
+$git = novatech_git_meta(__DIR__);
+$responseTime = round((microtime(true) - ($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true))) * 1000);
 ?>
 <!doctype html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Portal Empresarial NOVATECH</title>
+    <meta name="description" content="Centro de operaciones de NOVATECH Solutions">
+    <title>Centro de Operaciones | NOVATECH</title>
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-<header>
-    <h1>Plataforma de Comunicaciones Empresariales</h1>
-    <p>Centro de Operaciones</p>
-    <p>Infraestructura y Servicios de Telecomunicaciones</p>
-</header>
-<main class="contenedor">
-    <section class="tarjeta"><h2>Servidor</h2><p>Rocky Linux 8.10</p><span class="activo">Activo</span></section>
-    <section class="tarjeta"><h2>Red</h2><p>Infraestructura de comunicaciones</p><span class="activo">Activo</span></section>
-    <section class="tarjeta"><h2>Base de datos</h2><p>MariaDB</p><span class="activo">Activo</span></section>
-    <section class="tarjeta"><h2>Dashboard</h2><p>Monitoreo del sistema</p><span class="pendiente">Próximamente</span></section>
-    <section class="tarjeta"><h2>Contenedores</h2><p>Docker</p><span class="pendiente">Próximamente</span></section>
-    <section class="tarjeta"><h2>IoT</h2><p>Sensores y telemetría</p><span class="pendiente">Próximamente</span></section>
-    <section class="tarjeta"><h2>Telefonía IP</h2><p>Asterisk</p><span class="pendiente">Próximamente</span></section>
-    <section class="tarjeta"><h2>Control de versiones</h2><p>Git</p><span class="activo">Activo</span></section>
-</main>
-<footer><p>Laboratorio de Comunicaciones Avanzadas</p></footer>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="./" aria-label="NOVATECH Centro de Operaciones">
+            <span class="brand-mark">N</span><span><strong>NOVATECH</strong><small>OPERATIONS</small></span>
+        </a>
+        <nav aria-label="Navegación del portal">
+            <a class="active" href="#resumen"><span>01</span>Resumen</a>
+            <a href="#servicios"><span>02</span>Servicios</a>
+            <a href="#infraestructura"><span>03</span>Infraestructura</a>
+            <a href="#actividad"><span>04</span>Actividad</a>
+        </nav>
+        <div class="sidebar-footer"><span class="live-dot"></span><div><strong>Sistema disponible</strong><small>Actualización automática</small></div></div>
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <div><p class="eyebrow">Infraestructura y Servicios de Telecomunicaciones</p><h1>Centro de Operaciones</h1></div>
+            <div class="topbar-actions">
+                <div class="clock"><strong id="hora">--:--:--</strong><span id="fecha">Ambato, Ecuador</span></div>
+                <a class="site-link" href="../wordpress/">Volver a WordPress</a>
+            </div>
+        </header>
+
+        <main id="contenido">
+            <section id="resumen" class="hero-panel">
+                <div><span class="status-pill"><i></i> Plataforma operativa</span><h2>Visibilidad técnica en un solo lugar</h2><p>Supervisión de infraestructura, servicios web, control de versiones y futuras integraciones de comunicaciones.</p></div>
+                <dl class="hero-meta">
+                    <div><dt>Servidor</dt><dd><?= e($hostname) ?></dd></div>
+                    <div><dt>Dirección IP</dt><dd><?= e((string) $serverIp) ?></dd></div>
+                    <div><dt>Rama Git</dt><dd><?= e($git['branch']) ?></dd></div>
+                    <div><dt>Commit</dt><dd><?= e($git['commit']) ?></dd></div>
+                </dl>
+            </section>
+
+            <section class="metrics" aria-label="Métricas del servidor">
+                <article class="metric-card"><div class="metric-head"><span>CPU</span><b>LIVE</b></div><strong id="cpu-value"><?= e((string) $load) ?></strong><small>Carga del último minuto</small><div class="spark-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+                <article class="metric-card"><div class="metric-head"><span>Memoria</span><b>RAM</b></div><strong id="memory-value"><?= $memory['percent'] ?>%</strong><small>Memoria utilizada</small><div class="progress"><span id="memory-bar" style="width: <?= $memory['percent'] ?>%"></span></div></article>
+                <article class="metric-card"><div class="metric-head"><span>Almacenamiento</span><b>DISK</b></div><strong id="disk-value"><?= $diskPercent ?>%</strong><small>Espacio utilizado</small><div class="progress cyan"><span id="disk-bar" style="width: <?= $diskPercent ?>%"></span></div></article>
+                <article class="metric-card"><div class="metric-head"><span>Respuesta</span><b>HTTP</b></div><strong id="response-value"><?= $responseTime ?> ms</strong><small>Generación del dashboard</small><div class="response-line" aria-hidden="true"></div></article>
+            </section>
+
+            <section id="servicios" class="panel">
+                <div class="section-title"><div><p class="eyebrow">Estado consolidado</p><h2>Servicios de la plataforma</h2></div><span id="last-update">Actualizado ahora</span></div>
+                <div class="service-grid">
+                    <article class="service-card"><span class="service-icon">WEB</span><div><h3>Servidor Apache</h3><p>Publicación del portal y WordPress</p></div><b class="badge online">Activo</b></article>
+                    <article class="service-card"><span class="service-icon">WP</span><div><h3>WordPress</h3><p>Sitio corporativo NOVATECH</p></div><b class="badge online">Disponible</b></article>
+                    <article class="service-card"><span class="service-icon">DB</span><div><h3>MariaDB</h3><p>Persistencia de la plataforma</p></div><b class="badge online">Configurado</b></article>
+                    <article class="service-card"><span class="service-icon">GIT</span><div><h3>Control de versiones</h3><p>Rama <?= e($git['branch']) ?> · <?= e($git['commit']) ?></p></div><b class="badge online">Activo</b></article>
+                    <article class="service-card"><span class="service-icon">IoT</span><div><h3>Telemetría IoT</h3><p>Sensores y adquisición de datos</p></div><b class="badge lab">Laboratorio</b></article>
+                    <article class="service-card"><span class="service-icon">SIP</span><div><h3>Telefonía IP</h3><p>Asterisk y extensiones SIP</p></div><b class="badge planned">En integración</b></article>
+                </div>
+            </section>
+
+            <section id="infraestructura" class="two-column">
+                <article class="panel network-panel">
+                    <div class="section-title"><div><p class="eyebrow">Conectividad</p><h2>Infraestructura</h2></div><b class="badge online">En línea</b></div>
+                    <div class="network-map" aria-label="Diagrama de infraestructura"><div class="network-node cloud">CLIENTE<br><small>Windows</small></div><span></span><div class="network-node server">ROCKY<br><small><?= e((string) $serverIp) ?></small></div><span></span><div class="network-node apps">APPS<br><small>WP + Portal</small></div></div>
+                    <dl class="detail-list"><div><dt>Sistema</dt><dd>Rocky Linux 8.10</dd></div><div><dt>PHP</dt><dd><?= e(PHP_VERSION) ?></dd></div><div><dt>Protocolo</dt><dd><?= (!empty($_SERVER['HTTPS']) ? 'HTTPS' : 'HTTP') ?></dd></div><div><dt>Puerto web</dt><dd><?= e((string) ($_SERVER['SERVER_PORT'] ?? '80')) ?></dd></div></dl>
+                </article>
+
+                <article id="actividad" class="panel activity-panel">
+                    <div class="section-title"><div><p class="eyebrow">Trazabilidad</p><h2>Actividad reciente</h2></div><span>Git + sistema</span></div>
+                    <ol class="timeline">
+                        <li><i class="success"></i><div><strong>Dashboard consultado</strong><span>Respuesta generada en <?= $responseTime ?> ms</span></div><time>Ahora</time></li>
+                        <li><i class="success"></i><div><strong>Repositorio disponible</strong><span>Rama <?= e($git['branch']) ?> · commit <?= e($git['commit']) ?></span></div><time>Git</time></li>
+                        <li><i class="info"></i><div><strong>Módulo IoT preparado</strong><span>Esperando integración de sensores</span></div><time>Lab</time></li>
+                        <li><i class="warning"></i><div><strong>Telefonía IP planificada</strong><span>Próxima integración con Asterisk</span></div><time>SIP</time></li>
+                    </ol>
+                </article>
+            </section>
+        </main>
+
+        <footer><span>NOVATECH Solutions · Alexis Campos y Andrés Cisneros</span><span>Portal administrado mediante Git</span></footer>
+    </div>
+</div>
 <script src="js/app.js"></script>
 </body>
 </html>
