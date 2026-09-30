@@ -9,6 +9,7 @@ Centro de operaciones desarrollado por **Alexis Campos** y **Andrés Cisneros** 
 - Identificación de rama y commit del repositorio sin ejecutar comandos desde PHP.
 - Actualización automática mediante una API JSON local.
 - Diagrama de infraestructura y registro de actividad.
+- Panel demostrativo de Telefonía IP con Asterisk, PJSIP, puertos SIP/RTP, extensiones, llamadas, latencia, jitter, pérdida y códecs.
 - Diseño responsivo sin librerías externas.
 
 ## Estructura
@@ -41,3 +42,7 @@ git status
 git branch
 git log --oneline --all --graph
 ```
+
+## Telefonía IP
+
+Los parámetros iniciales son un escenario de laboratorio y están identificados como demostrativos. La estructura queda preparada para sustituirlos por datos reales de Asterisk en una práctica posterior.
