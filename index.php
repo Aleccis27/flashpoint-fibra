@@ -24,6 +24,7 @@ date_default_timezone_set('America/Guayaquil');
     <section class="tarjeta"><h2>Contenedores</h2><p>Docker</p><span class="pendiente">Próximamente</span></section>
     <section class="tarjeta"><h2>IoT</h2><p>Sensores y telemetría</p><span class="pendiente">Próximamente</span></section>
     <section class="tarjeta"><h2>Telefonía IP</h2><p>Asterisk</p><span class="pendiente">Próximamente</span></section>
+    <section class="tarjeta"><h2>Control de versiones</h2><p>Git</p><span class="activo">Activo</span></section>
 </main>
 <footer><p>Laboratorio de Comunicaciones Avanzadas</p></footer>
 <script src="js/app.js"></script>
