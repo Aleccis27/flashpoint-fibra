@@ -54,7 +54,7 @@ $responseTime = round((microtime(true) - ($_SERVER['REQUEST_TIME_FLOAT'] ?? micr
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Centro de operaciones de NOVATECH Solutions">
     <title>Centro de Operaciones | NOVATECH</title>
-    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/estilos.css?v=2.1.0">
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -187,6 +187,6 @@ $responseTime = round((microtime(true) - ($_SERVER['REQUEST_TIME_FLOAT'] ?? micr
         <footer><span>NOVATECH Solutions · Alexis Campos y Andrés Cisneros</span><span>Portal administrado mediante Git</span></footer>
     </div>
 </div>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=2.1.0"></script>
 </body>
 </html>
