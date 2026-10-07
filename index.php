@@ -94,11 +94,24 @@ $responseTime = round((microtime(true) - ($_SERVER['REQUEST_TIME_FLOAT'] ?? micr
             </section>
 
             <section class="metrics" aria-label="Métricas del servidor">
-                <article class="metric-card"><div class="metric-head"><span>CPU</span><b>LIVE</b></div><strong id="cpu-value"><?= e((string) $load) ?></strong><small>Carga del último minuto</small><div class="spark-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-                <article class="metric-card"><div class="metric-head"><span>Memoria</span><b>RAM</b></div><strong id="memory-value"><?= $memory['percent'] ?>%</strong><small>Memoria utilizada</small><div class="progress"><span id="memory-bar" style="width: <?= $memory['percent'] ?>%"></span></div></article>
-                <article class="metric-card"><div class="metric-head"><span>Almacenamiento</span><b>DISK</b></div><strong id="disk-value"><?= $diskPercent ?>%</strong><small>Espacio utilizado</small><div class="progress cyan"><span id="disk-bar" style="width: <?= $diskPercent ?>%"></span></div></article>
-                <article class="metric-card"><div class="metric-head"><span>Respuesta</span><b>HTTP</b></div><strong id="response-value"><?= $responseTime ?> ms</strong><small>Generación del dashboard</small><div class="response-line" aria-hidden="true"></div></article>
+                <button type="button" class="metric-card" data-metric="cpu" aria-haspopup="dialog"><div class="metric-head"><span>Carga</span><b>LIVE</b></div><strong id="cpu-value"><?= e((string) $load) ?></strong><small>Promedio del último minuto</small><div class="spark-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="metric-action">Ver detalles →</span></button>
+                <button type="button" class="metric-card" data-metric="memory" aria-haspopup="dialog"><div class="metric-head"><span>Memoria</span><b>RAM</b></div><strong id="memory-value"><?= $memory['percent'] ?>%</strong><small>Memoria utilizada</small><div class="progress"><span id="memory-bar" style="width: <?= $memory['percent'] ?>%"></span></div><span class="metric-action">Ver detalles →</span></button>
+                <button type="button" class="metric-card" data-metric="disk" aria-haspopup="dialog"><div class="metric-head"><span>Almacenamiento</span><b>DISK</b></div><strong id="disk-value"><?= $diskPercent ?>%</strong><small>Espacio utilizado</small><div class="progress cyan"><span id="disk-bar" style="width: <?= $diskPercent ?>%"></span></div><span class="metric-action">Ver detalles →</span></button>
+                <button type="button" class="metric-card" data-metric="response" aria-haspopup="dialog"><div class="metric-head"><span>Respuesta</span><b>HTTP</b></div><strong id="response-value"><?= $responseTime ?> ms</strong><small>Latencia de la API</small><div class="response-line" aria-hidden="true"></div><span class="metric-action">Ver detalles →</span></button>
+                <button type="button" class="metric-card network-metric" data-metric="network" aria-haspopup="dialog"><div class="metric-head"><span>Red</span><b>NET</b></div><strong id="network-value">Conectada</strong><small id="network-interface">Detectando interfaz…</small><div class="network-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="metric-action">Ver detalles →</span></button>
             </section>
+
+            <div class="metric-modal" id="metric-modal" hidden>
+                <div class="metric-modal-backdrop" data-close-modal></div>
+                <section class="metric-dialog" role="dialog" aria-modal="true" aria-labelledby="metric-dialog-title">
+                    <button type="button" class="modal-close" data-close-modal aria-label="Cerrar detalles">×</button>
+                    <p class="eyebrow">MONITOREO DETALLADO</p>
+                    <h2 id="metric-dialog-title">Detalle de métrica</h2>
+                    <p class="metric-dialog-summary" id="metric-dialog-summary"></p>
+                    <dl class="metric-detail-grid" id="metric-detail-grid"></dl>
+                    <p class="metric-dialog-update" id="metric-dialog-update">Esperando actualización…</p>
+                </section>
+            </div>
 
             <section id="servicios" class="panel">
                 <div class="section-title"><div><p class="eyebrow">Estado consolidado</p><h2>Servicios de la plataforma</h2></div><span id="last-update">Actualizado ahora</span></div>

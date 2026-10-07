@@ -5,9 +5,12 @@ Centro de operaciones desarrollado por **Alexis Campos** y **Andrés Cisneros** 
 ## Funciones
 
 - Métricas reales de carga, memoria y almacenamiento del servidor Rocky Linux.
+- Tarjetas interactivas con detalle de carga a 1, 5 y 15 minutos, RAM, disco y respuesta HTTP.
+- Monitoreo de la interfaz de red con tráfico recibido, enviado y velocidad entre consultas.
 - Estado de Apache, WordPress, MariaDB, Git, IoT y Telefonía IP.
 - Identificación de rama y commit del repositorio sin ejecutar comandos desde PHP.
 - Actualización automática mediante una API JSON local.
+- Ventana de detalle accesible al pulsar cada tarjeta de monitoreo.
 - Diagrama de infraestructura y registro de actividad.
 - Panel demostrativo de Telefonía IP con Asterisk, PJSIP, puertos SIP/RTP, extensiones, llamadas, latencia, jitter, pérdida y códecs.
 - Diseño responsivo sin librerías externas.
