@@ -1,0 +1,15 @@
+# FlashPoint Fibra - archivos que nunca se versionan
+# Credenciales
+portal/includes/ami.local.php
+*.env
+*.secret
+/etc/
+# Datos generados en tiempo de ejecución
+portal/data/
+*.log
+*.bak
+*.pcap
+respaldos/
+# Sistema
+.DS_Store
+Thumbs.db

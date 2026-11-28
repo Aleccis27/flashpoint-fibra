@@ -15,3 +15,16 @@
 @media(max-width:1320px){.metrics{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.metrics,.metric-detail-grid{grid-template-columns:1fr}.metric-dialog{padding:24px 20px}.metric-dialog h2{font-size:23px}}
+
+
+/* PICE_MARIADB_LAYOUT_START: diseño responsivo para seis tarjetas */
+@media (min-width: 1100px) {
+    .metrics.pice-six-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+    .metrics.pice-six-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+    .metrics.pice-six-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+/* PICE_MARIADB_LAYOUT_END */

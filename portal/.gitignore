@@ -1,3 +1,10 @@
 *.log
+*.bak
 .DS_Store
 Thumbs.db
+# Datos generados en tiempo real por flashpoint-servicios
+data/
+# Nunca versionar credenciales
+*.env
+db.php.local
+includes/ami.local.php

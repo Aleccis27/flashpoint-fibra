@@ -1,0 +1,15 @@
+/* FlashPoint - Telefonía IP y directorio */
+.pbx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.pbx-card{padding:18px;border:1px solid #dbe7f2;border-radius:13px;background:linear-gradient(145deg,#fbfdff,#f2f8fd)}
+.pbx-card.pbx-down{border-color:#f3c4c0;background:#fff7f6}
+.pbx-card header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pbx-card header strong,.pbx-card header small{display:block}
+.pbx-card header strong{font-size:15px}
+.pbx-card header small{margin-top:4px;color:var(--muted);font-size:10px}
+.pbx-card dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.pbx-card dl div{padding:9px 10px;border:1px solid #e3ebf3;border-radius:9px;background:#fff}
+.pbx-card dt{color:#718197;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.pbx-card dd{margin:5px 0 0;font-size:12px;font-weight:800;word-break:break-word}
+.kpi-sub{display:block;margin-top:6px;color:var(--muted);font-size:10px}
+.ext-num{font-size:15px;color:#0a6fd6}
+@media(max-width:900px){.pbx-grid{grid-template-columns:1fr}.pbx-card dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
