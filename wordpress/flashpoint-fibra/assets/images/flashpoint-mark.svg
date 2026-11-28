@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FlashPoint">
+  <defs>
+    <linearGradient id="fpg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#1677ff"/>
+    </linearGradient>
+    <linearGradient id="fpb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ff8a00"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#061c33"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="url(#fpg)" stroke-width="3" stroke-dasharray="4 5" opacity=".7"/>
+  <path d="M8 40c9-2 14-8 24-8s15 6 24 8" fill="none" stroke="url(#fpg)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M35 10 22 35h9l-3 19 14-27h-9z" fill="url(#fpb)"/>
+</svg>
