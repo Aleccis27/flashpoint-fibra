@@ -8,3 +8,6 @@ data/
 *.env
 db.php.local
 includes/ami.local.php
+
+# Versión publicada (la genera servidor/fp-deploy.sh)
+version.json

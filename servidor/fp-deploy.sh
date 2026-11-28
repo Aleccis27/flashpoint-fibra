@@ -7,8 +7,12 @@ WEB=/var/www/html
 
 echo "== Portal PICE → $WEB/portal"
 rsync -rlt --delete \
-  --exclude '.git' --exclude 'data/' --exclude 'includes/ami.local.php' --exclude '*.bak' \
+  --exclude '.git' --exclude 'data/' --exclude 'includes/ami.local.php' --exclude '*.bak' --exclude 'version.json' \
   "$REPO/portal/" "$WEB/portal/"
+
+printf '{"branch":"%s","commit":"%s","fecha":"%s","repo":"%s"}\n' \
+  "$(git -C "$REPO" rev-parse --abbrev-ref HEAD)" "$(git -C "$REPO" rev-parse HEAD)" \
+  "$(date -Iseconds)" "$(git -C "$REPO" remote get-url origin 2>/dev/null)" > "$WEB/portal/version.json"
 
 echo "== Tema WordPress → $WEB/wordpress/wp-content/themes/flashpoint-fibra"
 rsync -rlt --delete "$REPO/wordpress/flashpoint-fibra/" "$WEB/wordpress/wp-content/themes/flashpoint-fibra/"

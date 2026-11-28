@@ -8,6 +8,14 @@ $user = require_login();
 function git_meta(string $directory): array
 {
     $result = ['branch' => 'main', 'commit' => 'sin commit'];
+    // version.json lo escribe servidor/fp-deploy.sh con el commit publicado desde el repositorio
+    $version = $directory . '/version.json';
+    if (is_readable($version)) {
+        $v = json_decode((string) file_get_contents($version), true);
+        if (is_array($v) && !empty($v['commit'])) {
+            return ['branch' => (string) ($v['branch'] ?? 'main'), 'commit' => substr((string) $v['commit'], 0, 7)];
+        }
+    }
     $head = $directory . '/.git/HEAD';
     if (!is_readable($head)) return $result;
     $content = trim((string) file_get_contents($head));
