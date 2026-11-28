@@ -1,0 +1,10 @@
+[Unit]
+Description=FlashPoint - recolector de estado de servicios para el portal
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/flashpoint-servicios.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

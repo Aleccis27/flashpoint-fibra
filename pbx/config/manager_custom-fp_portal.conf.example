@@ -1,0 +1,15 @@
+; FlashPoint - Usuario AMI de solo consulta para el Portal PICE
+; Se agrega a /etc/asterisk/manager_custom.conf (lo hace pbx/scripts/pbx-ami.sh,
+; que genera una contraseña aleatoria en /root/.fp_ami_secret).
+[fp_portal]
+secret = CAMBIAR_POR_SECRETO_ALEATORIO
+deny = 0.0.0.0/0.0.0.0
+permit = 10.10.10.128/255.255.255.255     ; flashpoint-srv (VMware NAT)
+permit = 100.116.192.53/255.255.255.255   ; flashpoint-srv (Tailscale)
+read = call,reporting
+write = reporting                         ; solo ExtensionStateList / CoreShowChannels / CoreStatus
+writetimeout = 5000
+
+; /etc/asterisk/extensions_custom.conf - hint para conocer el estado de la troncal
+; [fp-hints]
+; exten => troncal,hint,PJSIP/TRONCAL_QUITO      ; (TRONCAL_AMBATO en la matriz)
