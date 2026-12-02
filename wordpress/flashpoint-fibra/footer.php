@@ -16,8 +16,8 @@
         <div>
             <h2>Contacto</h2>
             <a href="mailto:contacto@flashpointfibra.ec">contacto@flashpointfibra.ec</a>
-            <a href="tel:+593962866960">Alexis: 0962866960</a>
-            <a href="tel:+593998693955">Andrés: 0998693955</a>
+            <a <?php echo fp_whatsapp_attrs('593962866960'); ?>>Alexis: 0962866960</a>
+            <a <?php echo fp_whatsapp_attrs('593998693955'); ?>>Andrés: 0998693955</a>
             <span>Ambato, Ecuador</span>
             <a href="<?php echo esc_url(fp_portal_url()); ?>">Portal empresarial →</a>
         </div>

@@ -93,7 +93,35 @@ function fp_expand_placeholders($content) {
     $content = preg_replace_callback('/\{\{img:([a-z0-9\-\.]+)\}\}/', function ($m) {
         return esc_url(get_template_directory_uri() . '/assets/images/' . $m[1]);
     }, $content);
-    return $content;
+    return fp_whatsapp_links($content);
+}
+
+/* ------------------------------------------------------- WhatsApp */
+
+/** Números de contacto (formato internacional sin "+") y a quién pertenecen. */
+function fp_whatsapp_contactos() {
+    return array('593962866960' => 'Alexis', '593998693955' => 'Andrés');
+}
+
+/** Enlace de WhatsApp con el mensaje de interés ya escrito. */
+function fp_whatsapp_url($numero) {
+    $contactos = fp_whatsapp_contactos();
+    $nombre = $contactos[$numero] ?? '';
+    $mensaje = 'Hola' . ($nombre ? ' ' . $nombre : '') . ', estoy interesado en los servicios de FlashPoint Fibra. '
+        . '¿Me puede dar más información sobre los planes de internet por fibra óptica y la cobertura en mi sector?';
+    return 'https://wa.me/' . $numero . '?text=' . rawurlencode($mensaje);
+}
+
+/** Atributos completos del enlace: abre WhatsApp en otra pestaña. */
+function fp_whatsapp_attrs($numero) {
+    return 'href="' . esc_url(fp_whatsapp_url($numero)) . '" target="_blank" rel="noopener" class="fp-wa" title="Escribir por WhatsApp"';
+}
+
+/** Convierte los enlaces tel: de los números de contacto en enlaces de WhatsApp. */
+function fp_whatsapp_links($html) {
+    return preg_replace_callback('/href="tel:\+(\d+)"/', function ($m) {
+        return isset(fp_whatsapp_contactos()[$m[1]]) ? fp_whatsapp_attrs($m[1]) : $m[0];
+    }, $html);
 }
 add_filter('the_content', 'fp_expand_placeholders', 9);
 // Las páginas se escriben como HTML completo: sin párrafos automáticos.
