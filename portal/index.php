@@ -47,8 +47,9 @@ try {
         (SELECT fecha, 'acceso' AS tipo, CONCAT(usuario, ' · ', CASE evento WHEN 'login_ok' THEN 'inició sesión' WHEN 'logout' THEN 'cerró sesión' ELSE 'intento fallido' END) AS titulo, ip AS detalle, evento AS extra FROM accesos ORDER BY id DESC LIMIT 5)
         UNION ALL
         (SELECT actualizado, 'abonado', CONCAT('Abonado ', codigo, ' · ', estado), nombres, estado FROM abonados ORDER BY actualizado DESC LIMIT 5)
+" . ($user['rol'] === 'admin' ? "
         UNION ALL
-        (SELECT creado, 'contacto', CONCAT('Solicitud web · ', servicio), nombre, estado FROM contactos ORDER BY creado DESC LIMIT 5)
+        (SELECT creado, 'contacto', CONCAT('Solicitud web · ', servicio), nombre, estado FROM contactos ORDER BY creado DESC LIMIT 5)" : "") . "
         ORDER BY fecha DESC LIMIT 8")->fetchAll();
 } catch (Throwable $e) {
 }
@@ -172,4 +173,4 @@ render_header($user, 'Centro de Operaciones', 'dashboard');
     </article>
 </section>
 <?php
-render_footer(['js/app.js?v=3.1.0', 'js/telefonia.js?v=1.0.1']);
+render_footer(['js/app.js?v=3.1.0', 'js/telefonia.js?v=1.0.0']);

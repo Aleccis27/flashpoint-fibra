@@ -10,6 +10,9 @@ $id = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
 $planes = db()->query('SELECT id, nombre, bajada_mbps, subida_mbps, precio FROM planes WHERE activo = 1 ORDER BY precio')->fetchAll();
 $planIds = array_column($planes, 'id');
 $estados = ['pendiente' => 'Pendiente de instalación', 'instalado' => 'Instalado (sin activar)', 'activo' => 'Activo', 'suspendido' => 'Suspendido', 'retirado' => 'Retirado'];
+// Suspender o dar de baja a un abonado es una decisión administrativa
+const ESTADOS_ADMIN = ['suspendido', 'retirado'];
+$esAdmin = $user['rol'] === 'admin';
 
 $data = [
     'identificacion' => '', 'nombres' => '', 'telefono' => '', 'email' => '', 'direccion' => '', 'sector' => '',
@@ -77,8 +80,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($puerto === false) {
         $errors['puerto_nap'] = 'El puerto de la NAP debe estar entre 1 y 16.';
     }
+    $estadoAnterior = $id > 0 ? (string) $existing['estado'] : '';
     if (!isset($estados[$data['estado']])) {
         $errors['estado'] = 'Estado no válido.';
+    } elseif (!$esAdmin && $data['estado'] !== $estadoAnterior
+        && (in_array($data['estado'], ESTADOS_ADMIN, true) || in_array($estadoAnterior, ESTADOS_ADMIN, true))) {
+        $errors['estado'] = 'Solo un administrador puede suspender, retirar o reactivar a un abonado.';
     }
     $requiereEquipo = in_array($data['estado'], ['instalado', 'activo', 'suspendido'], true);
     if ($data['serial_ont'] !== '' && !validar_serial_ont($data['serial_ont'])) {
@@ -199,8 +206,9 @@ render_header($user, $titulo, 'abonados', 'Aplicación empresarial · Gestión d
             <label>IP asignada<input name="ip_asignada" maxlength="15" placeholder="10.20.0.15" value="<?= e($data['ip_asignada']) ?>"<?= inv($errors, 'ip_asignada') ?>><?= field_error($errors, 'ip_asignada') ?></label>
             <label>Estado
                 <select name="estado"<?= inv($errors, 'estado') ?>>
-                    <?php foreach ($estados as $k => $label): ?>
-                        <option value="<?= $k ?>" <?= $data['estado'] === $k ? 'selected' : '' ?>><?= $label ?></option>
+                    <?php foreach ($estados as $k => $label):
+                        $bloqueado = !$esAdmin && in_array($k, ESTADOS_ADMIN, true) && $k !== ($existing['estado'] ?? ''); ?>
+                        <option value="<?= $k ?>" <?= $data['estado'] === $k ? 'selected' : '' ?><?= $bloqueado ? ' disabled' : '' ?>><?= $label ?><?= $bloqueado ? ' (solo administrador)' : '' ?></option>
                     <?php endforeach; ?>
                 </select><?= field_error($errors, 'estado') ?>
             </label>

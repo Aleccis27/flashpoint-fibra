@@ -12,11 +12,18 @@ function render_header(array $user, string $title, string $active, string $eyebr
         'abonados' => ['abonados.php', '05', 'Abonados FTTH'],
         'presupuesto' => ['presupuesto.php', '06', 'Presupuesto óptico'],
         'mensajes' => ['mensajes.php', '07', 'Solicitudes web'],
+        'usuarios' => ['usuarios.php', '08', 'Usuarios y accesos'],
     ];
+    // Secciones reservadas al administrador: el técnico no las ve en el menú
+    if ($user['rol'] !== 'admin') {
+        unset($nav['mensajes'], $nav['usuarios']);
+    }
     $pending = 0;
-    try {
-        $pending = (int) db()->query("SELECT COUNT(*) FROM contactos WHERE estado = 'nuevo'")->fetchColumn();
-    } catch (Throwable $e) {
+    if ($user['rol'] === 'admin') {
+        try {
+            $pending = (int) db()->query("SELECT COUNT(*) FROM contactos WHERE estado = 'nuevo'")->fetchColumn();
+        } catch (Throwable $e) {
+        }
     }
     ?>
 <!doctype html>

@@ -4,6 +4,7 @@ require __DIR__ . '/includes/bootstrap.php';
 require __DIR__ . '/includes/layout.php';
 
 $user = require_login();
+require_role($user, 'admin'); // Solicitudes comerciales: solo administrador
 $estados = ['nuevo' => ['Nuevo', 'planned'], 'en_gestion' => ['En gestión', 'lab'], 'atendido' => ['Atendido', 'online']];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
