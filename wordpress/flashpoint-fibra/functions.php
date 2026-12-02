@@ -30,8 +30,10 @@ function fp_url_por_host($url) {
     $host = fp_host_actual();
     return $host ? preg_replace('#^https?://[^/]+#', 'http://' . $host, (string) $url) : $url;
 }
-add_filter('option_home', 'fp_url_por_host');
-add_filter('option_siteurl', 'fp_url_por_host');
+foreach (array('option_home', 'option_siteurl', 'content_url', 'plugins_url', 'theme_root_uri',
+    'template_directory_uri', 'stylesheet_directory_uri', 'stylesheet_uri') as $fp_filtro) {
+    add_filter($fp_filtro, 'fp_url_por_host');
+}
 
 /* ---------------------------------------------------------------- Básico */
 
