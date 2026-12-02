@@ -13,6 +13,26 @@ define('FP_VERSION', '2.0.0');
 define('FP_CONTENT_VERSION', '2026-11-28.1');
 define('FP_DB_CONFIG', '/etc/flashpoint/db.php');
 
+/* ------------------------------------------------ Acceso por varias redes */
+
+/**
+ * El sitio se abre desde la red VMware (10.10.10.128) y desde la VPN Tailscale
+ * (100.116.192.53, p. ej. un celular). WordPress usa el host con que se entró,
+ * solo si es uno de confianza; cualquier otro conserva la URL configurada.
+ */
+function fp_host_actual() {
+    $permitidos = array('10.10.10.128', '100.116.192.53', 'flashpoint-srv');
+    $host = isset($_SERVER['HTTP_HOST']) ? strtolower(preg_replace('/:\d+$/', '', (string) $_SERVER['HTTP_HOST'])) : '';
+    return in_array($host, $permitidos, true) ? $host : null;
+}
+
+function fp_url_por_host($url) {
+    $host = fp_host_actual();
+    return $host ? preg_replace('#^https?://[^/]+#', 'http://' . $host, (string) $url) : $url;
+}
+add_filter('option_home', 'fp_url_por_host');
+add_filter('option_siteurl', 'fp_url_por_host');
+
 /* ---------------------------------------------------------------- Básico */
 
 function fp_setup() {
