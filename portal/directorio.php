@@ -73,4 +73,4 @@ render_header($user, 'Directorio corporativo', 'directorio', 'Telefonía IP · I
     <p class="table-note">Para llamar entre sedes marque directamente la extensión de 4 dígitos: las rutas salientes envían 1XXX a la matriz y 2XXX a la sucursal por la troncal SIP.</p>
 </section>
 <?php
-render_footer(['js/telefonia.js?v=1.0.0']);
+render_footer(['js/telefonia.js?v=1.0.1']);

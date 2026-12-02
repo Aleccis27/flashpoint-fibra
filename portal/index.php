@@ -172,4 +172,4 @@ render_header($user, 'Centro de Operaciones', 'dashboard');
     </article>
 </section>
 <?php
-render_footer(['js/app.js?v=3.1.0', 'js/telefonia.js?v=1.0.0']);
+render_footer(['js/app.js?v=3.1.0', 'js/telefonia.js?v=1.0.1']);

@@ -51,7 +51,12 @@
             const reg = list.filter(e => e.clase !== 'offline' && e.clase !== 'muted').length;
             const s = $('#ext-summary'); if (s) s.textContent = reg + ' / ' + list.length + ' registradas';
         }
-        // Directorio: actualiza el estado de cada fila por extensión
+        // Directorio: las extensiones de una central que no respondió quedan "Central sin respuesta"
+        document.querySelectorAll('[data-estado-ext]').forEach(cell => {
+            if (!list.some(e => e.extension === cell.dataset.estadoExt)) {
+                cell.replaceChildren(statusChip({clase: 'offline', estado: 'Central sin respuesta'}));
+            }
+        });
         list.forEach(e => {
             const cell = document.querySelector('[data-estado-ext="' + e.extension + '"]');
             if (cell) cell.replaceChildren(statusChip(e));
